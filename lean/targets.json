@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001126-99EA-LuizVieiraBlanusaIndependentRoman",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every generalized Blanuša snark $B_i^t$ in either of the two families of Luiz and Vieira, and every integer $k\\ge 2$, the conjecture asserts\n$$\n\\gamma_{[kR]}(B_i^t)=i_{[kR]}(B_i^t).\n$$\n\nFor a finite simple graph $G$, write $N(v)$ and $N[v]$ for the open and closed neighborhoods of $v$. Given $f\\colon V(G)\\to\\{0,1,\\ldots,k+1\\}$, let $A_f(v)=\\{u\\in N(v): f(u)>0\\}$. The function $f$ is a $[k]$-Roman dominating function if every vertex $v$ with $f(v)<k$ satisfies\n$$\n\\sum_{u\\in N[v]} f(u)\\ge k+|A_f(v)|.\n$$\nIt is independent if the vertices with positive labels form an independent set. The numbers $\\gamma_{[kR]}(G)$ and $i_{[kR]}(G)$ are the minimum weights $\\sum_{v\\in V(G)}f(v)$ over all $[k]$-Roman dominating functions and over the independent ones, respectively.",
+          "title": "Luiz–Vieira conjecture on independent [k]-Roman domination of generalized Blanuša snarks",
+          "value": "Equality means that some minimum-weight $[k]$-Roman dominating function has independent positive support. The conjecture asks whether this holds in both infinite cubic families for every $k\\ge 2$."
+        },
+        "zh": {
+          "statement": "Luiz 与 Vieira 猜想，对他们给出的两族广义 Blanuša snark 中的每个 $B_i^t$，以及每个整数 $k\\ge 2$，都有\n$$\n\\gamma_{[kR]}(B_i^t)=i_{[kR]}(B_i^t).\n$$\n\n对有限简单图 $G$，记 $N(v)$ 和 $N[v]$ 分别为顶点 $v$ 的开邻域与闭邻域。给定 $f\\colon V(G)\\to\\{0,1,\\ldots,k+1\\}$，令 $A_f(v)=\\{u\\in N(v): f(u)>0\\}$。若每个满足 $f(v)<k$ 的顶点 $v$ 都有\n$$\n\\sum_{u\\in N[v]} f(u)\\ge k+|A_f(v)|,\n$$\n则称 $f$ 为 $[k]$-罗马支配函数。若所有取正标签的顶点构成独立集，则称该函数为独立 $[k]$-罗马支配函数。$\\gamma_{[kR]}(G)$ 和 $i_{[kR]}(G)$ 分别是在全部 $[k]$-罗马支配函数与独立 $[k]$-罗马支配函数中取到的最小权重 $\\sum_{v\\in V(G)}f(v)$。",
+          "title": "Luiz–Vieira 关于广义 Blanuša snark 的独立 [k]-罗马支配猜想",
+          "value": "等式成立意味着存在一个权重最小且正标签顶点构成独立集的 $[k]$-罗马支配函数。猜想问这一性质是否对两族无限的三正则图及每个 $k\\ge 2$ 都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Atílio G. Luiz",
+          "Francisco Anderson Silva Vieira"
+        ],
+        "locator": "arXiv:2406.11688v1, §6, p. 18, final sentence before §7, together with the preceding specification of the equality for k ≥ 2.",
+        "path": "README.md",
+        "prior_credit": "Luiz and Vieira posed the universal equality in arXiv:2406.11688v1. TrureTuring contributors formally refuted the conjecture using the first member of the first family at k = 21. The fixed declaration is D5.S3.Combinatorics.Graph.Domination.LuizVieiraBlanusaIndependentRoman.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "a85e460851bb4d5b7763c39aa727e3f985e964c6",
+        "sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b"
+      },
+      "state": "preparing",
+      "target_digest": "aa6c9656a2884cb0d9497fdbdb6dbedf9bac9d87c21b193756d99dc49c3f3227"
+    }
+  }
 }
