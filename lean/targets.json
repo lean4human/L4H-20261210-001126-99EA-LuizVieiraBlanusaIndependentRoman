@@ -24,6 +24,30 @@
           "value": "等式成立意味着存在一个权重最小且正标签顶点构成独立集的 $[k]$-罗马支配函数。猜想问这一性质是否对两族无限的三正则图及每个 $k\\ge 2$ 都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Both families start at i equal to 1, have two positive construction base cases, and use the i−2 recursion at i at least 3. The equality includes k equal to 2 and the paper defines the Roman predicate using a strict label guard.",
+        "correspondence": {
+          "conclusion": "For every such parameter and family member, the ordinary minimum weight equals the independent minimum weight on that same graph.",
+          "correspondence": "The frozen README and submitted bilingual text identify the same definitions and ranges as the target. The target’s generic labels preserve adjacency, admissible labelings and weight by matching block positions.",
+          "definitions": "Section 1 supplies the label set, open active neighborhood, closed-neighborhood inequality, positive support condition and minimum weights. Section 4 specifies both families.",
+          "hypotheses": "Family index t is 1 or 2, member index i is positive and k is at least 2. Injectivity and disjointness implement the distinct vertices of the paper’s block construction under relabeling.",
+          "reviewer": "site-review-OgWtb-ctHvPpa77EIufrqsFkRwQ_msPlVfGtO1IcVYk",
+          "scope": "The target registers only the paper’s closing conjecture. The two earlier class-finding questions in §6 are independent questions. The fixed TrureTuring declaration supplies the later disproof.",
+          "source_statement": "The final sentence of arXiv:2406.11688v1, §6, p. 18, refers to the preceding equality for k at least 2 and asserts it for all generalized Blanuša snarks."
+        },
+        "dependencies": "The source target uses Mathlib finite graph, symmetric pair, natural minimum and finite sum definitions. The proof submission separately imports the fixed TrureTuring module.",
+        "domains": "Finite simple graphs are built on the subtype of vertices in the finite union of a ten-vertex block and the i eight-vertex link copies. Label functions and weights take natural values.",
+        "evidence": {
+          "audit_sha256": "2f4399c0cb5d0d4b5754f794d6663310f104d787982e78676de7c2e260c305a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "639f5172ec74d70da2e2d3c599dd7679a18ed463a5d89bb79c18d14105ca9da1"
+        },
+        "nonvacuity": "Canonical block and link constructors satisfy the labeling conditions. Each graph admits a Roman function and an independent one, by the all-k labeling and the k+1 labeling of a maximal independent set respectively.",
+        "preparer": "site-publication-a85e460851bb4d5b7763c39aa727e3f985e964c6",
+        "reviewer": "site-review-OgWtb-ctHvPpa77EIufrqsFkRwQ_msPlVfGtO1IcVYk",
+        "source_sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b",
+        "target_digest": "aa6c9656a2884cb0d9497fdbdb6dbedf9bac9d87c21b193756d99dc49c3f3227"
+      },
       "source": {
         "authors": [
           "Atílio G. Luiz",
@@ -35,7 +59,7 @@
         "revision": "a85e460851bb4d5b7763c39aa727e3f985e964c6",
         "sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aa6c9656a2884cb0d9497fdbdb6dbedf9bac9d87c21b193756d99dc49c3f3227"
     }
   }
