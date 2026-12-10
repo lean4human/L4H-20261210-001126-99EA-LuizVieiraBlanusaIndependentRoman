@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes t equal to 1 and 2, i equal to 1 and 2, and k equal to 2. Index 0 denotes a construction block, and the discussion of k equal to 1 in §6 precedes the conjecture.",
+      "clause": "universal-equality",
+      "conclusion": "The target states the positive universal equality from the paper. The independent admissible functions form a subclass, so equality asserts the existence of an ordinary minimizer with independent positive support.",
+      "definitions": "In the conclusion lvGammaRoman and lvIndepRoman apply to the same graph lvBlanusaSnark blk lnk t i at the same parameter k. They are the ordinary and independent minima.",
+      "dependencies": "The equality uses the target definitions of the two minima and the concrete family construction. The pinned TrureTuring result is used by the separately supplied Solution.lean.",
+      "hypotheses": "The paper families give t equal to 1 or 2 and i at least 1, and the preceding sentence of §6 supplies k at least 2. Lean makes those bounds and the labeling conditions explicit.",
+      "nonvacuity": "The canonical labeling in the sum of Fin 10 and ℕ × Fin 8 satisfies the injectivity and separation conditions. Both families contain members at i equal to 1, with k equal to 2 allowed.",
+      "quantifiers": "The equality applies to every member of each of the two families and every integer k at least 2. The outer Lean quantifiers allow every injective, disjoint labeling of the blocks.",
+      "scope_and_credit": "Luiz and Vieira pose this conjecture in the final sentence of §6 of arXiv:2406.11688v1. The TrureTuring result is a later formal refutation of that same assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard is strict, so a label equal to k or k+1 requires no further inequality at that vertex. A vertex with no neighbors has active count zero and closed sum f(v).",
+      "clause": "roman-label-condition",
+      "conclusion": "Lean writes k plus the filtered cardinality on the left of ≤ and f(v) plus the open-neighbor sum on the right, giving the same lower bound as the paper.",
+      "definitions": "The natural codomain and pointwise bound give labels zero through k+1. Filtering neighborFinset v by positivity represents the active open neighborhood A_f(v).",
+      "dependencies": "The implementation uses the finite simple graph neighbor finset, a positivity filter and natural number sums. The domination predicate supplies the shared constraint for both minima.",
+      "hypotheses": "The graph is finite and simple. The closed-neighborhood sum is f(v) plus the sum over neighborFinset v because the simple graph has no loop at v.",
+      "nonvacuity": "The all-k labeling is admissible for the ordinary domination predicate. It lies within the label bound and each vertex satisfies f(v) equal to k.",
+      "quantifiers": "A single function f labels every vertex, and the defining inequality is required at each vertex v for which f(v) is strictly less than k.",
+      "scope_and_credit": "The [k]-Roman definition adopted in §1, p. 2, is attributed there to Ahangar et al. The paper uses AN(v) for the set denoted by A_f(v) in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated vertex in the quantified pair contributes the irreflexive instance of adjacency. A zero label does not invoke the pairwise independence requirement.",
+      "clause": "independent-positive-support",
+      "conclusion": "The conjunction requires positive support to be an independent set, which is the extra condition in the paper’s definition of a [k]-IRDF.",
+      "definitions": "lvIsIndepRomanDom conjoins lvIsRomanDom with the requirement that no two vertices carrying positive labels are adjacent.",
+      "dependencies": "The definition depends on the earlier Roman predicate and adjacency of the same graph. It imposes no additional degree or component condition on that predicate.",
+      "hypotheses": "The function satisfies the ordinary Roman label and neighborhood constraints. The positivity guards select precisely the support on which adjacency is prohibited.",
+      "nonvacuity": "A maximal independent set in a finite graph is dominating. Assign k+1 on that set and zero elsewhere to obtain independent support and an admissible Roman labeling.",
+      "quantifiers": "Lean tests every pair of vertices u and v with positive labels. The condition is symmetric in the pair since the graph adjacency is symmetric.",
+      "scope_and_credit": "Section 1, p. 3, gives the independent extension for arbitrary k at least 1. The paper’s closing conjecture applies that definition at k at least 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph, where the empty labeling has weight zero, is covered by these general definitions. All snarks in the target have positive order.",
+      "clause": "minimum-weights",
+      "conclusion": "The two Lean expressions denote the respective minimum weights, with the independent minimum taken over the subset imposed by independence.",
+      "definitions": "lvRomanWeight sums f over all vertices. Each sInf is over natural numbers realized as such weights, using either lvIsRomanDom or lvIsIndepRomanDom.",
+      "dependencies": "The two minima depend on the same finite weight sum and the ordinary and independent predicates. The equality compares their attained values.",
+      "hypotheses": "The vertex set is finite and the weights are natural numbers. Nonempty admissible weight sets therefore have attained least elements.",
+      "nonvacuity": "The constant k function witnesses the ordinary weight set. For the independent set use label k+1 on a maximal independent set. A vertex off that set has r at least one positive neighbors and closed sum (k+1)r at least k+r.",
+      "quantifiers": "Each of the two weight sets ranges over all functions f satisfying its respective predicate, and membership is witnessed by a function of exactly that weight.",
+      "scope_and_credit": "Section 1, pp. 2–3, defines the sum and both minima. Its Proposition 1 gives the general inequality from the ordinary minimum to the independent minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is eligible in each family and k equal to 2 is the first eligible parameter. Index 0 is used to describe the initial block and is outside the conjectured family.",
+      "clause": "index-domain",
+      "conclusion": "For every tuple in those ranges the graph is constructed at the indicated family and index and is used for both domination minima.",
+      "definitions": "The guard t = 1 ∨ t = 2 represents membership in the displayed two-element set, and 1 ≤ i and 2 ≤ k express the lower bounds.",
+      "dependencies": "The t guard restricts the two branches of lvBlanusaBlockEdges, and the i guard selects the positive cases of lvBlanusaVerts and lvBlanusaEdges.",
+      "hypotheses": "The paper gives t equal to 1 or 2 and starts each family at i equal to 1 in §4. The conjecture inherits k at least 2 from §6.",
+      "nonvacuity": "For instance t equal to 1, i equal to 1, k equal to 2 satisfies all three index hypotheses, and the second family supplies another admissible tuple.",
+      "quantifiers": "Lean universally quantifies natural numbers t, i and k in the order of family, family member and domination parameter.",
+      "scope_and_credit": "The family labels are those used by Luiz and Vieira in §4. Their §6 conjecture concerns precisely those two families over the indicated parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases i equal to 1 and 2 initiate the odd and even members. They have 18 and 26 vertices respectively, using one and two eight-vertex copies.",
+      "clause": "family-blocks-and-base-cases",
+      "conclusion": "For i equal to 1 the construction adds cy₁, dx₁, az₁ and bw₁. For i equal to 2 it adds cy₁, dx₁, w₁y₂, z₁x₂, az₂ and bw₂. Both match the respective sets listed in §4.",
+      "definitions": "The two initial blocks use ten labeled vertices each and L uses eight. Boundary positions are a, b, c, d in the initial blocks and x, y, w, z in each link copy. The internal edge lists match the pinned transcription of Figure 5.",
+      "dependencies": "The block and link edge lists, border vertex maps and vertex unions determine these graphs. The subtype on the vertex finset excludes ambient labels outside the graph.",
+      "hypotheses": "The target requires an injective block labeling, unique link labels across all pairs of copy and vertex position, and disjoint initial-block and link labels.",
+      "nonvacuity": "The distinct constructors of Fin 10 ⊕ (ℕ × Fin 8) satisfy all labeling conditions. The two base constructions then have exactly the stated block vertices and attachments.",
+      "quantifiers": "For either family t the initial block is built once, and each copy of the link block is indexed by its own natural number j.",
+      "scope_and_credit": "Section 4, p. 9, credits Watkins for the families and gives the construction in the text and Figures 5–7. The frozen Lean graph uses the same indexed edge lists as the fixed TrureTuring file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i equal to 3 the predecessor is member 1. At i equal to 4 it is member 2. In the Lean case written i + 3 the predecessor i + 1 indexes exactly two steps earlier.",
+      "clause": "recursive-attachment",
+      "conclusion": "The vertex set is the union of the predecessor and LG_i. The edge recursion removes az_{i−2} and bw_{i−2}, inserts LG_i, and then adds w_{i−2}y_{i−1}, z_{i−2}x_{i−1}, az_i and bw_i.",
+      "definitions": "LG_i contains copies L_{i−1} and L_i and the two joining edges w_{i−1}y_i and z_{i−1}x_i, as in lvBlanusaLinkGraphEdges.",
+      "dependencies": "The recursion combines the predecessor edge set with lvBlanusaLinkGraphEdges and the fixed border vertices. SimpleGraph.fromRel uses the resulting Sym2 edge membership on the subtype.",
+      "hypotheses": "The recursion uses the already defined predecessor with index i−2 and appends two fresh link copies. The disjoint labeling conditions keep their vertices distinct from the predecessor.",
+      "nonvacuity": "Both base graphs already have the two outgoing edges to the last link. Each recursive case replaces them with fresh attachments and restores the two outgoing edges at its new last link.",
+      "quantifiers": "For both family choices the recursive construction applies at every index i at least 3, and the predecessor has the same family index and member index i−2.",
+      "scope_and_credit": "The attachment is the p. 9 definition of LG_i and the rules (i) and (ii) on p. 10 of Luiz and Vieira. The graph depends only on family and index up to position-preserving relabeling.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "639f5172ec74d70da2e2d3c599dd7679a18ed463a5d89bb79c18d14105ca9da1",
+  "repository": "lean4human/L4H-20261210-001126-99EA-LuizVieiraBlanusaIndependentRoman",
+  "reviewer_operation": "site-review-OgWtb-ctHvPpa77EIufrqsFkRwQ_msPlVfGtO1IcVYk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The referent of “this property” at the end of §6 is the immediately preceding equality for k at least 2. Section 4 restricts the graphs to the two sequences beginning at i equal to 1 and specifies their base cases and two-step recursion. Section 1 defines both minima using the same bounded labels, the open active-neighbor count and the closed-neighborhood sum, with independent positive support for the second minimum. Each dependency and the universal equality are anchored in the frozen README and Target. The other two §6 class-finding questions have their own graph scopes.",
+  "source_digest": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b",
+  "target_id": "proposition"
+}

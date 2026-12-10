@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every generalized Blanuša snark $B_i^t$ in either of the two families of Luiz and Vieira, and every integer $k\\ge 2$, the conjecture asserts\n$$\n\\gamma_{[kR]}(B_i^t)=i_{[kR]}(B_i^t).\n$$",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (W : Type) [DecidableEq W] (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W),\n    Function.Injective blk →\n    (∀ j p j' p', lnk j p = lnk j' p' → j = j' ∧ p = p') →\n    (∀ p j q, blk p ≠ lnk j q) →\n    ∀ t i k : ℕ, (t = 1 ∨ t = 2) → 1 ≤ i → 2 ≤ k →\n      lvGammaRoman (lvBlanusaSnark blk lnk t i) k = lvIndepRoman (lvBlanusaSnark blk lnk t i) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, write $N(v)$ and $N[v]$ for the open and closed neighborhoods of $v$. Given $f\\colon V(G)\\to\\{0,1,\\ldots,k+1\\}$, let $A_f(v)=\\{u\\in N(v): f(u)>0\\}$. The function $f$ is a $[k]$-Roman dominating function if every vertex $v$ with $f(v)<k$ satisfies\n$$\n\\sum_{u\\in N[v]} f(u)\\ge k+|A_f(v)|.\n$$",
+      "id": "roman-label-condition",
+      "lean_fragment": "variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- The weight condition uses the closed neighborhood and counts positive open neighbors. -/\ndef lvIsRomanDom (k : ℕ) (f : V → ℕ) : Prop :=\n  (∀ v, f v ≤ k + 1) ∧\n    ∀ v, f v < k → k + ((G.neighborFinset v).filter (fun u => 0 < f u)).card ≤\n      f v + ∑ u ∈ G.neighborFinset v, f u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is independent if the vertices with positive labels form an independent set.",
+      "id": "independent-positive-support",
+      "lean_fragment": "def lvIsIndepRomanDom (k : ℕ) (f : V → ℕ) : Prop :=\n  lvIsRomanDom G k f ∧ ∀ u v, 0 < f u → 0 < f v → ¬ G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The numbers $\\gamma_{[kR]}(G)$ and $i_{[kR]}(G)$ are the minimum weights $\\sum_{v\\in V(G)}f(v)$ over all $[k]$-Roman dominating functions and over the independent ones, respectively.",
+      "id": "minimum-weights",
+      "lean_fragment": "def lvRomanWeight (f : V → ℕ) : ℕ := ∑ v, f v\n\nnoncomputable def lvGammaRoman (k : ℕ) : ℕ :=\n  sInf {w | ∃ f, lvIsRomanDom G k f ∧ lvRomanWeight f = w}\n\nnoncomputable def lvIndepRoman (k : ℕ) : ℕ :=\n  sInf {w | ∃ f, lvIsIndepRomanDom G k f ∧ lvRomanWeight f = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices satisfy $t\\in\\{1,2\\}$, $i\\ge 1$ and $k\\ge 2$.",
+      "id": "index-domain",
+      "lean_fragment": "    ∀ t i k : ℕ, (t = 1 ∨ t = 2) → 1 ≤ i → 2 ≤ k →\n      lvGammaRoman (lvBlanusaSnark blk lnk t i) k = lvIndepRoman (lvBlanusaSnark blk lnk t i) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $B_i^t$ is the $i$th member of family $t$ in §4, built from the block $B_0^t$ and $i$ copies of $L$. Figures 5–7 specify the blocks and the graphs for $i=1,2$.",
+      "id": "family-blocks-and-base-cases",
+      "lean_fragment": "variable {W : Type} [DecidableEq W] (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W)\n\ndef lvBlanusaA : W := blk 0\ndef lvBlanusaB : W := blk 6\ndef lvBlanusaC : W := blk 3\ndef lvBlanusaD : W := blk 9\n\ndef lvBlanusaX (j : ℕ) : W := lnk j 0\ndef lvBlanusaW (j : ℕ) : W := lnk j 2\ndef lvBlanusaY (j : ℕ) : W := lnk j 5\ndef lvBlanusaZ (j : ℕ) : W := lnk j 7\n\n/-- The first ten-vertex block in Figure 5. -/\ndef lvBlanusaBlockOneEdges : Finset (Sym2 W) :=\n  {s(blk 0, blk 1), s(blk 1, blk 2), s(blk 2, blk 3), s(blk 3, blk 9), s(blk 9, blk 8), s(blk 8, blk 7),\n   s(blk 7, blk 6), s(blk 6, blk 4), s(blk 4, blk 0), s(blk 1, blk 7), s(blk 2, blk 5), s(blk 5, blk 8),\n   s(blk 4, blk 5)}\n\n/-- The second ten-vertex block in Figure 5. -/\ndef lvBlanusaBlockTwoEdges : Finset (Sym2 W) :=\n  {s(blk 0, blk 1), s(blk 1, blk 3), s(blk 1, blk 2), s(blk 2, blk 8), s(blk 2, blk 5), s(blk 0, blk 4),\n   s(blk 4, blk 6), s(blk 4, blk 5), s(blk 5, blk 7), s(blk 3, blk 7), s(blk 7, blk 9), s(blk 6, blk 8),\n   s(blk 8, blk 9)}\n\n/-- One copy of the eight-vertex block in Figure 5(c). -/\ndef lvBlanusaLinkEdges (j : ℕ) : Finset (Sym2 W) :=\n  {s(lnk j 0, lnk j 1), s(lnk j 1, lnk j 2), s(lnk j 2, lnk j 4), s(lnk j 4, lnk j 7), s(lnk j 7, lnk j 6),\n   s(lnk j 6, lnk j 5), s(lnk j 5, lnk j 3), s(lnk j 3, lnk j 0), s(lnk j 1, lnk j 6), s(lnk j 3, lnk j 4)}\n\ndef lvBlanusaBlockEdges (t : ℕ) : Finset (Sym2 W) :=\n  if t = 1 then lvBlanusaBlockOneEdges blk else lvBlanusaBlockTwoEdges blk\n\ndef lvBlanusaLinkVerts (j : ℕ) : Finset W :=\n  (univ : Finset (Fin 8)).image (lnk j)\n\ndef lvBlanusaLinkGraphEdges (i : ℕ) : Finset (Sym2 W) :=\n  lvBlanusaLinkEdges lnk (i - 1) ∪ lvBlanusaLinkEdges lnk i ∪\n    {s(lvBlanusaW lnk (i - 1), lvBlanusaY lnk i), s(lvBlanusaZ lnk (i - 1), lvBlanusaX lnk i)}\n\ndef lvBlanusaVerts (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) : ℕ → Finset W\n  | 0 => (univ : Finset (Fin 10)).image blk\n  | 1 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1\n  | 2 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1 ∪ lvBlanusaLinkVerts lnk 2\n  | i + 3 =>\n    lvBlanusaVerts blk lnk (i + 1) ∪ (lvBlanusaLinkVerts lnk (i + 2) ∪ lvBlanusaLinkVerts lnk (i + 3))\n\n/-- The two base cases and the recursive attachment in §4. -/\ndef lvBlanusaEdges (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) (t : ℕ) : ℕ → Finset (Sym2 W)\n  | 0 => lvBlanusaBlockEdges blk t\n  | 1 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 1), s(lvBlanusaB blk, lvBlanusaW lnk 1)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 1), s(lvBlanusaA blk, lvBlanusaZ lnk 1),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1)}\n  | 2 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaW lnk 1, lvBlanusaY lnk 2), s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 2), s(lvBlanusaB blk, lvBlanusaW lnk 2)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 2), s(lvBlanusaA blk, lvBlanusaZ lnk 2),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2), s(lvBlanusaW lnk 1, lvBlanusaY lnk 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\ge 3$, the construction attaches $LG_i$ to $B_{i-2}^t$ by deleting two edges from the smaller snark and adding the four edges specified in §4.",
+      "id": "recursive-attachment",
+      "lean_fragment": "def lvBlanusaLinkGraphEdges (i : ℕ) : Finset (Sym2 W) :=\n  lvBlanusaLinkEdges lnk (i - 1) ∪ lvBlanusaLinkEdges lnk i ∪\n    {s(lvBlanusaW lnk (i - 1), lvBlanusaY lnk i), s(lvBlanusaZ lnk (i - 1), lvBlanusaX lnk i)}\n\ndef lvBlanusaVerts (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) : ℕ → Finset W\n  | 0 => (univ : Finset (Fin 10)).image blk\n  | 1 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1\n  | 2 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1 ∪ lvBlanusaLinkVerts lnk 2\n  | i + 3 =>\n    lvBlanusaVerts blk lnk (i + 1) ∪ (lvBlanusaLinkVerts lnk (i + 2) ∪ lvBlanusaLinkVerts lnk (i + 3))\n\n/-- The two base cases and the recursive attachment in §4. -/\ndef lvBlanusaEdges (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) (t : ℕ) : ℕ → Finset (Sym2 W)\n  | 0 => lvBlanusaBlockEdges blk t\n  | 1 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 1), s(lvBlanusaB blk, lvBlanusaW lnk 1)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 1), s(lvBlanusaA blk, lvBlanusaZ lnk 1),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1)}\n  | 2 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaW lnk 1, lvBlanusaY lnk 2), s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 2), s(lvBlanusaB blk, lvBlanusaW lnk 2)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 2), s(lvBlanusaA blk, lvBlanusaZ lnk 2),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2), s(lvBlanusaW lnk 1, lvBlanusaY lnk 2)}\n  | i + 3 =>\n    (lvBlanusaEdges blk lnk t (i + 1) \\\n      {s(lvBlanusaA blk, lvBlanusaZ lnk (i + 1)), s(lvBlanusaB blk, lvBlanusaW lnk (i + 1))}) ∪\n      lvBlanusaLinkGraphEdges lnk (i + 3) ∪\n      {s(lvBlanusaW lnk (i + 1), lvBlanusaY lnk (i + 2)), s(lvBlanusaZ lnk (i + 1), lvBlanusaX lnk (i + 2)),\n       s(lvBlanusaA blk, lvBlanusaZ lnk (i + 3)), s(lvBlanusaB blk, lvBlanusaW lnk (i + 3))}\n\nabbrev lvBlanusaSnark (t i : ℕ) : SimpleGraph {v // v ∈ lvBlanusaVerts blk lnk i} :=\n  SimpleGraph.fromRel fun u v => s(u.1, v.1) ∈ lvBlanusaEdges blk lnk t i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a85e460851bb4d5b7763c39aa727e3f985e964c6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target constructs the two families on named block positions and states the universal equality of the ordinary and independent minima for every allowed index and parameter.",
+      "credit": "Atílio G. Luiz and Francisco Anderson Silva Vieira pose the conjecture in §6 of arXiv:2406.11688v1. The fixed TrureTuring result provides a counterexample at the first member of the first family with k equal to 21.",
+      "motivation": "Independence restricts the set of feasible Roman labelings. Luiz and Vieira ask whether the restriction preserves the minimum weight throughout both generalized Blanuša families for every integer k at least 2.",
+      "statement": "For every generalized Blanuša snark $B_i^t$ in either of the two families of Luiz and Vieira, and every integer $k\\ge 2$, the conjecture asserts\n$$\n\\gamma_{[kR]}(B_i^t)=i_{[kR]}(B_i^t).\n$$\n\nFor a finite simple graph $G$, write $N(v)$ and $N[v]$ for the open and closed neighborhoods of $v$. Given $f\\colon V(G)\\to\\{0,1,\\ldots,k+1\\}$, let $A_f(v)=\\{u\\in N(v): f(u)>0\\}$. The function $f$ is a $[k]$-Roman dominating function if every vertex $v$ with $f(v)<k$ satisfies\n$$\n\\sum_{u\\in N[v]} f(u)\\ge k+|A_f(v)|.\n$$\nIt is independent if the vertices with positive labels form an independent set. The numbers $\\gamma_{[kR]}(G)$ and $i_{[kR]}(G)$ are the minimum weights $\\sum_{v\\in V(G)}f(v)$ over all $[k]$-Roman dominating functions and over the independent ones, respectively.",
+      "title": "Luiz–Vieira conjecture on independent [k]-Roman domination of generalized Blanuša snarks"
+    },
+    "zh": {
+      "contribution": "Lean 目标按构件位置构造两族图，并对允许的全部族编号、族内编号和参数断言普通与独立罗马支配数相等。",
+      "credit": "Atílio G. Luiz 与 Francisco Anderson Silva Vieira 在 arXiv:2406.11688v1 第 6 节提出猜想。固定的 TrureTuring 声明用第一族的第一个成员在 k 等于 21 时给出反例。",
+      "motivation": "要求正标签顶点构成独立集会限制罗马支配函数的取值方案。Luiz 与 Vieira 问，在其两族广义 Blanuša snark 中，对每个不小于 2 的整数 k，加入该要求后最小权重是否仍保持相等。",
+      "statement": "Luiz 与 Vieira 猜想，对他们给出的两族广义 Blanuša snark 中的每个 $B_i^t$，以及每个整数 $k\\ge 2$，都有\n$$\n\\gamma_{[kR]}(B_i^t)=i_{[kR]}(B_i^t).\n$$\n\n对有限简单图 $G$，记 $N(v)$ 和 $N[v]$ 分别为顶点 $v$ 的开邻域与闭邻域。给定 $f\\colon V(G)\\to\\{0,1,\\ldots,k+1\\}$，令 $A_f(v)=\\{u\\in N(v): f(u)>0\\}$。若每个满足 $f(v)<k$ 的顶点 $v$ 都有\n$$\n\\sum_{u\\in N[v]} f(u)\\ge k+|A_f(v)|,\n$$\n则称 $f$ 为 $[k]$-罗马支配函数。若所有取正标签的顶点构成独立集，则称该函数为独立 $[k]$-罗马支配函数。$\\gamma_{[kR]}(G)$ 和 $i_{[kR]}(G)$ 分别是在全部 $[k]$-罗马支配函数与独立 $[k]$-罗马支配函数中取到的最小权重 $\\sum_{v\\in V(G)}f(v)$。",
+      "title": "Luiz–Vieira 关于广义 Blanuša snark 的独立 [k]-罗马支配猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001126-99EA-LuizVieiraBlanusaIndependentRoman",
+  "review_scope": {
+    "boundary_cases": "Both families start at i equal to 1, have two positive construction base cases, and use the i−2 recursion at i at least 3. The equality includes k equal to 2 and the paper defines the Roman predicate using a strict label guard.",
+    "correspondence": {
+      "conclusion": "For every such parameter and family member, the ordinary minimum weight equals the independent minimum weight on that same graph.",
+      "correspondence": "The frozen README and submitted bilingual text identify the same definitions and ranges as the target. The target’s generic labels preserve adjacency, admissible labelings and weight by matching block positions.",
+      "definitions": "Section 1 supplies the label set, open active neighborhood, closed-neighborhood inequality, positive support condition and minimum weights. Section 4 specifies both families.",
+      "hypotheses": "Family index t is 1 or 2, member index i is positive and k is at least 2. Injectivity and disjointness implement the distinct vertices of the paper’s block construction under relabeling.",
+      "reviewer": "site-review-OgWtb-ctHvPpa77EIufrqsFkRwQ_msPlVfGtO1IcVYk",
+      "scope": "The target registers only the paper’s closing conjecture. The two earlier class-finding questions in §6 are independent questions. The fixed TrureTuring declaration supplies the later disproof.",
+      "source_statement": "The final sentence of arXiv:2406.11688v1, §6, p. 18, refers to the preceding equality for k at least 2 and asserts it for all generalized Blanuša snarks."
+    },
+    "dependencies": "The source target uses Mathlib finite graph, symmetric pair, natural minimum and finite sum definitions. The proof submission separately imports the fixed TrureTuring module.",
+    "domains": "Finite simple graphs are built on the subtype of vertices in the finite union of a ten-vertex block and the i eight-vertex link copies. Label functions and weights take natural values.",
+    "nonvacuity": "Canonical block and link constructors satisfy the labeling conditions. Each graph admits a Roman function and an independent one, by the all-k labeling and the k+1 labeling of a maximal independent set respectively.",
+    "preparer": "site-publication-a85e460851bb4d5b7763c39aa727e3f985e964c6",
+    "reviewer": "site-review-OgWtb-ctHvPpa77EIufrqsFkRwQ_msPlVfGtO1IcVYk",
+    "source_sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b",
+    "target_digest": "aa6c9656a2884cb0d9497fdbdb6dbedf9bac9d87c21b193756d99dc49c3f3227"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atílio G. Luiz",
+      "Francisco Anderson Silva Vieira"
+    ],
+    "locator": "arXiv:2406.11688v1, §6, p. 18, final sentence before §7, together with the preceding specification of the equality for k ≥ 2.",
+    "path": "README.md",
+    "prior_credit": "Luiz and Vieira posed the universal equality in arXiv:2406.11688v1. TrureTuring contributors formally refuted the conjecture using the first member of the first family at k = 21. The fixed declaration is D5.S3.Combinatorics.Graph.Domination.LuizVieiraBlanusaIndependentRoman.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "a85e460851bb4d5b7763c39aa727e3f985e964c6",
+    "sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b"
+  },
+  "source_digest": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b",
+  "sources": {
+    "README.md": {
+      "sha256": "bdbac3acb2679aa4704f820fe1eebcc2ab4ecef6503d0d443acb35f82c39eb7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Data.Sym.Sym2\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\n\nopen Finset\nopen scoped BigOperators\n\nvariable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- The weight condition uses the closed neighborhood and counts positive open neighbors. -/\ndef lvIsRomanDom (k : ℕ) (f : V → ℕ) : Prop :=\n  (∀ v, f v ≤ k + 1) ∧\n    ∀ v, f v < k → k + ((G.neighborFinset v).filter (fun u => 0 < f u)).card ≤\n      f v + ∑ u ∈ G.neighborFinset v, f u\n\ndef lvIsIndepRomanDom (k : ℕ) (f : V → ℕ) : Prop :=\n  lvIsRomanDom G k f ∧ ∀ u v, 0 < f u → 0 < f v → ¬ G.Adj u v\n\ndef lvRomanWeight (f : V → ℕ) : ℕ := ∑ v, f v\n\nnoncomputable def lvGammaRoman (k : ℕ) : ℕ :=\n  sInf {w | ∃ f, lvIsRomanDom G k f ∧ lvRomanWeight f = w}\n\nnoncomputable def lvIndepRoman (k : ℕ) : ℕ :=\n  sInf {w | ∃ f, lvIsIndepRomanDom G k f ∧ lvRomanWeight f = w}\n\nvariable {W : Type} [DecidableEq W] (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W)\n\ndef lvBlanusaA : W := blk 0\ndef lvBlanusaB : W := blk 6\ndef lvBlanusaC : W := blk 3\ndef lvBlanusaD : W := blk 9\n\ndef lvBlanusaX (j : ℕ) : W := lnk j 0\ndef lvBlanusaW (j : ℕ) : W := lnk j 2\ndef lvBlanusaY (j : ℕ) : W := lnk j 5\ndef lvBlanusaZ (j : ℕ) : W := lnk j 7\n\n/-- The first ten-vertex block in Figure 5. -/\ndef lvBlanusaBlockOneEdges : Finset (Sym2 W) :=\n  {s(blk 0, blk 1), s(blk 1, blk 2), s(blk 2, blk 3), s(blk 3, blk 9), s(blk 9, blk 8), s(blk 8, blk 7),\n   s(blk 7, blk 6), s(blk 6, blk 4), s(blk 4, blk 0), s(blk 1, blk 7), s(blk 2, blk 5), s(blk 5, blk 8),\n   s(blk 4, blk 5)}\n\n/-- The second ten-vertex block in Figure 5. -/\ndef lvBlanusaBlockTwoEdges : Finset (Sym2 W) :=\n  {s(blk 0, blk 1), s(blk 1, blk 3), s(blk 1, blk 2), s(blk 2, blk 8), s(blk 2, blk 5), s(blk 0, blk 4),\n   s(blk 4, blk 6), s(blk 4, blk 5), s(blk 5, blk 7), s(blk 3, blk 7), s(blk 7, blk 9), s(blk 6, blk 8),\n   s(blk 8, blk 9)}\n\n/-- One copy of the eight-vertex block in Figure 5(c). -/\ndef lvBlanusaLinkEdges (j : ℕ) : Finset (Sym2 W) :=\n  {s(lnk j 0, lnk j 1), s(lnk j 1, lnk j 2), s(lnk j 2, lnk j 4), s(lnk j 4, lnk j 7), s(lnk j 7, lnk j 6),\n   s(lnk j 6, lnk j 5), s(lnk j 5, lnk j 3), s(lnk j 3, lnk j 0), s(lnk j 1, lnk j 6), s(lnk j 3, lnk j 4)}\n\ndef lvBlanusaBlockEdges (t : ℕ) : Finset (Sym2 W) :=\n  if t = 1 then lvBlanusaBlockOneEdges blk else lvBlanusaBlockTwoEdges blk\n\ndef lvBlanusaLinkVerts (j : ℕ) : Finset W :=\n  (univ : Finset (Fin 8)).image (lnk j)\n\ndef lvBlanusaLinkGraphEdges (i : ℕ) : Finset (Sym2 W) :=\n  lvBlanusaLinkEdges lnk (i - 1) ∪ lvBlanusaLinkEdges lnk i ∪\n    {s(lvBlanusaW lnk (i - 1), lvBlanusaY lnk i), s(lvBlanusaZ lnk (i - 1), lvBlanusaX lnk i)}\n\ndef lvBlanusaVerts (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) : ℕ → Finset W\n  | 0 => (univ : Finset (Fin 10)).image blk\n  | 1 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1\n  | 2 => (univ : Finset (Fin 10)).image blk ∪ lvBlanusaLinkVerts lnk 1 ∪ lvBlanusaLinkVerts lnk 2\n  | i + 3 =>\n    lvBlanusaVerts blk lnk (i + 1) ∪ (lvBlanusaLinkVerts lnk (i + 2) ∪ lvBlanusaLinkVerts lnk (i + 3))\n\n/-- The two base cases and the recursive attachment in §4. -/\ndef lvBlanusaEdges (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W) (t : ℕ) : ℕ → Finset (Sym2 W)\n  | 0 => lvBlanusaBlockEdges blk t\n  | 1 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 1), s(lvBlanusaB blk, lvBlanusaW lnk 1)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 1), s(lvBlanusaA blk, lvBlanusaZ lnk 1),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1)}\n  | 2 =>\n    if t = 1 then lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaW lnk 1, lvBlanusaY lnk 2), s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2),\n       s(lvBlanusaA blk, lvBlanusaZ lnk 2), s(lvBlanusaB blk, lvBlanusaW lnk 2)}\n    else lvBlanusaBlockEdges blk t ∪ lvBlanusaLinkEdges lnk 1 ∪ lvBlanusaLinkEdges lnk 2 ∪\n      {s(lvBlanusaB blk, lvBlanusaW lnk 2), s(lvBlanusaA blk, lvBlanusaZ lnk 2),\n       s(lvBlanusaC blk, lvBlanusaY lnk 1), s(lvBlanusaD blk, lvBlanusaX lnk 1),\n       s(lvBlanusaZ lnk 1, lvBlanusaX lnk 2), s(lvBlanusaW lnk 1, lvBlanusaY lnk 2)}\n  | i + 3 =>\n    (lvBlanusaEdges blk lnk t (i + 1) \\\n      {s(lvBlanusaA blk, lvBlanusaZ lnk (i + 1)), s(lvBlanusaB blk, lvBlanusaW lnk (i + 1))}) ∪\n      lvBlanusaLinkGraphEdges lnk (i + 3) ∪\n      {s(lvBlanusaW lnk (i + 1), lvBlanusaY lnk (i + 2)), s(lvBlanusaZ lnk (i + 1), lvBlanusaX lnk (i + 2)),\n       s(lvBlanusaA blk, lvBlanusaZ lnk (i + 3)), s(lvBlanusaB blk, lvBlanusaW lnk (i + 3))}\n\nabbrev lvBlanusaSnark (t i : ℕ) : SimpleGraph {v // v ∈ lvBlanusaVerts blk lnk i} :=\n  SimpleGraph.fromRel fun u v => s(u.1, v.1) ∈ lvBlanusaEdges blk lnk t i\n\n/-- Every injective, disjoint labeling gives the same two families up to isomorphism. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (W : Type) [DecidableEq W] (blk : Fin 10 → W) (lnk : ℕ → Fin 8 → W),\n    Function.Injective blk →\n    (∀ j p j' p', lnk j p = lnk j' p' → j = j' ∧ p = p') →\n    (∀ p j q, blk p ≠ lnk j q) →\n    ∀ t i k : ℕ, (t = 1 ∨ t = 2) → 1 ≤ i → 2 ≤ k →\n      lvGammaRoman (lvBlanusaSnark blk lnk t i) k = lvIndepRoman (lvBlanusaSnark blk lnk t i) k\n",
+    "state": "preparing",
+    "target_digest": "aa6c9656a2884cb0d9497fdbdb6dbedf9bac9d87c21b193756d99dc49c3f3227"
+  },
+  "target_id": "proposition"
+}
